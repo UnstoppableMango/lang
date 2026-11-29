@@ -22,6 +22,15 @@
 
     crane.url = "github:ipetkov/crane";
 
+    mynix = {
+      url = "github:unstoppablemango/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.gomod2nix.follows = "tdl/gomod2nix";
+      inputs.systems.follows = "systems";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+    };
+
     # The construct model in `model/` is checked by tdl's own flake module.
     tdl = {
       url = "github:UnstoppableMango/tdl";
@@ -40,6 +49,7 @@
         systems.flakeModule or { }
         treefmt-nix.flakeModule
         tdl.flakeModules.default
+        mynix.flakeModules.ci
       ];
 
       perSystem =
