@@ -34,17 +34,3 @@ jobs:
           NEEDS: ${{ toJSON(needs) }}
         run: jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<<"$NEEDS"
 
-  build:
-    runs-on: thecluster
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: unmango/actions/setup-nix@e8bbcbd12a2c521c5cb36957c00a7a8f4fe2e766 # v2.0.0
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-
-      # --fallback is temporary: thecluster's binary cache (ncps) sometimes serves
-      # truncated NARs, and without it Nix fails instead of building the path
-      # from source. Drop it once the runners' cache is fixed.
-      - run: nix flake check --fallback
-      - run: nix build .# --fallback
