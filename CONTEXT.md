@@ -35,6 +35,17 @@ An influence the author wants the language to draw on.
 An influence the author wants the language to steer away from.
 _Avoid_: Anti-pattern, pitfall, wart
 
+**Feature**:
+A capability many subjects of one domain may have, named without reference to any one of them, such as or-patterns; a row of an influence grid, as small as one honest like or dislike.
+_Avoid_: Trait, construct (both mean something else here)
+
+**Influence grid**:
+A table of features against the subjects of one domain, such as languages, runtimes, or tools, in which each cell records the author's view of that feature in that subject: blank, like, dislike, neutral, or not applicable; a cell marked like or dislike is an influence and links to its entry.
+_Avoid_: Feature matrix, scorecard
+
+**Neutral**:
+A grid cell the author has judged and has no view on; it is not an influence.
+
 **Idea**:
 A thought about the language that the author has recorded without triage; it has no standing until triage gives it one, and a trait of another language is an influence instead.
 _Avoid_: Wishlist entry, note
