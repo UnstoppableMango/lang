@@ -30,7 +30,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 | [Receiver syntax](#receiver-syntax)                 | [✅](#paradigm-and-syntax)      |                                        |                              |              |              |                                        |                            |               |
 | [Implicit return](#implicit-return)                 |                                 | [✅](#paradigm-and-syntax)             | [✅](#paradigm-and-syntax)   |              |              |                                        |                            |               |
 | [Pipeline operator](#pipeline-operator)             |                                 |                                        | [✅](#paradigm-and-syntax)   |              |              |                                        |                            |               |
-| [Name punning](#name-punning)                       |                                 |                                        |                              |              |              |                                        | [✅](#paradigm-and-syntax) |               |
+| [Name punning](#name-punning)                       |                                 |                                        | [✅](#paradigm-and-syntax)   |              |              |                                        | [✅](#paradigm-and-syntax) |               |
 | [Statement terminators](#statement-terminators)     |                                 |                                        |                              |              |              |                                        |                            |               |
 | [Exhaustiveness checking](#exhaustiveness-checking) |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |              |              |                                        |                            |               |
 | [Nested patterns](#nested-patterns)                 |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |              |              |                                        |                            |               |
@@ -118,6 +118,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 - Like, OCaml and Rust: a function body's trailing expression is its return value, with no `return` needed for the common case.
 - Like, F#, Elixir, and OCaml: the `|>` pipeline operator, which reads a chain of calls in the order it runs.
 - Like, Nix: `inherit`, which brings a name from an outer scope into an attribute set or `let` without writing it twice (`inherit x;` instead of `x = x;`), so passing a value along under its own name costs nothing.
+- Like, OCaml: field and label punning, where `{ x; y }` is `{ x = x; y = y }` and `f ~x` is `f ~x:x`.
 - Dislike: semicolons, a terminator the parser could do without.
 
 ## Pattern matching
