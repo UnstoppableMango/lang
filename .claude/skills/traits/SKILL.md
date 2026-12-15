@@ -1,18 +1,19 @@
 ---
 name: traits
-description: Run the influence grid loop, asking the author about one blank cell of docs/influences.md at a time until told to stop. Use when the user invokes /traits.
+description: Run the influence grid loop, asking the author about one blank cell of docs/influences.md at a time until told to stop, or grow the grids with new features, subjects, and tables. Use when the user invokes /traits or /traits discover.
 ---
 
-# Traits: fill the influence grids one cell at a time
+# Traits: fill and grow the influence grids
 
 Ask the author about blank cells of the influence grids in `docs/influences.md`, one at a time, until told to stop.
 Read `CONTEXT.md` for **Influence grid**, **Feature**, **Influence**, and **Neutral**, and the grids' intro in `docs/influences.md` for the marks.
 The loop only ever fills a blank cell; changing a mark is the author's own edit.
+`/traits discover` runs [Start](#start), then [Discover](#discover) instead of the loop.
 
 ## Start
 
 Create one branch from `main` for the session, unless the session already runs on a branch of its own.
-Every answered cell, and every split, is one commit on it.
+Every answered cell, every split, and every addition from Discover is one commit on it.
 
 ## Each iteration
 
@@ -33,11 +34,31 @@ Every answered cell, and every split, is one commit on it.
      Replace the row and its Features-list line with them, in the same place and in the same form: a name linking to its `<a name>` anchor, and the anchor on its line.
      A new row keeps an old cell's ✅ or ❌, with its link and footnote, only where that cell's entry still describes it; every other cell starts blank, including any 😐 or ➖, since the loop re-asks it.
      Once the split is committed in step 5, pick again rather than re-asking the old cell.
-5. Unless the author skipped, run `nix fmt -- docs/influences.md` so the table stays aligned, then commit the change, such as `Mark Exceptions in C# ❌`, or `Split Pattern matching into Nested patterns and Or-patterns`.
+   - "discover": switch to [Discover](#discover), leaving the cell blank.
+5. Unless the author skipped, run `nix fmt docs/influences.md` so the table stays aligned, then commit the change, such as `Mark Exceptions in C# ❌` or `Split Pattern matching into Nested patterns and Or-patterns`.
+
+## Discover
+
+Grow the grids instead of filling them.
+
+1. Propose one addition at a time, or take one the author describes:
+   - a feature: a name that fits every column of its table, one line in the style of the table's Features list, and which of its subjects have it, to help the author judge it, though its cells still land blank;
+   - a subject: a new column of the domain's kind, such as a language or a tool, which the author confirms they have used;
+   - a table: a new domain, such as Tools, with its first subjects and features.
+
+   Read the grids first, and never propose a feature, subject, or table already there under any name.
+2. The author accepts, renames, or rejects it; on a rename, use the author's name.
+3. Land an accepted one blank:
+   - feature: a row beside the rows nearest its topic, its name linking `#<anchor>`, and a matching `<a name="<anchor>"></a>**<Name>**: <line>` at the same place in the table's Features list, where the anchor is the name in kebab case and must not match any heading's anchor;
+   - subject: a column at the end of the header, with a blank cell in every row;
+   - table: a `## <Domain>` section before the first topic section, holding its table, with its header and `| -` separator rows, and a `### Features` list.
+4. Run `nix fmt docs/influences.md`, then commit it, such as `Add the Lockfiles feature` or `Add the Tools table`.
+
+Keep proposing until the author says stop or runs out of additions, which ends the session as below, or asks to fill cells, which returns to [Each iteration](#each-iteration).
 
 ## Stop
 
-When the author says stop, or the grids have no blank cell, push the branch and open one pull request for the session, unless the session made no commit.
-Its description lists each split, with the rows it made, and each answered cell with its mark and the author's words, or the one-line reason for a ➖, then one `Related:` line linking each topic section an entry went under, or `Related: none`.
+When the author says stop, or the loop finds no blank cell, push the branch and open one pull request for the session, unless the session made no commit.
+Its description lists each split, with the rows it made, each answered cell with its mark and the author's words, or the one-line reason for a ➖, and each feature, subject, or table Discover added, then one `Related:` line linking each topic section an entry went under, or `Related: none`.
 A ➖ the loop marked counts as an answered cell.
 Reply with the pull request's link.
