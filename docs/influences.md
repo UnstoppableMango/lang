@@ -42,7 +42,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 | [Acyclic imports](#acyclic-imports)                 | [✅](#modules-and-packaging)    |                                        |                              |                         |              |                                        |                            |               |
 | [Parameterised modules](#parameterised-modules)     |                                 |                                        | [✅](#modules-and-packaging) |                         |              |                                        |                            |               |
 | [Canonical formatter](#canonical-formatter)         | [✅](#tooling)                  |                                        |                              |                         |              | [✅](#tooling)                         |                            |               |
-| [One-command toolchain](#one-command-toolchain)     | [✅](#tooling)                  |                                        |                              |                         |              |                                        |                            |               |
+| [One-command toolchain](#one-command-toolchain)     | [✅](#tooling)                  |                                        |                              |                         |              | [✅](#tooling)                         |                            |               |
 | [Minimalism](#minimalism)                           | [✅](#tooling)                  |                                        |                              |                         |              |                                        |                            |               |
 | [Fast compilation](#fast-compilation)               | [✅](#tooling)                  |                                        |                              |                         |              |                                        |                            |               |
 | [Run a file directly](#run-a-file-directly)         | [✅](#tooling)                  | [✅](#tooling)                         |                              |                         |              |                                        |                            |               |
@@ -147,6 +147,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 
 - Like, Go and Zig: one canonical formatter shipped with the language, with no configuration, so there is nothing to argue about.
 - Like, Go: the whole toolchain under one command (build, format, test, vet, docs, dependencies).
+- Like, Zig: one `zig` binary for building, running, testing, formatting, fetching dependencies, and docs, with a bundled C compiler and a build script written in Zig.
 - Like, Go: its simplicity philosophy, where a feature has to earn its place.
 - Like, Go: fast compilation, kept as a goal rather than left to chance.
 - Like, Go and Rust: running one file with no visible build step (`go run`, `cargo script`), so the user never sees a build or its output.
