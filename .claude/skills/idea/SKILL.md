@@ -38,9 +38,17 @@ When an entry already has the same trait, kind, and language, and the author giv
 
 This part writes the file and nothing else; how the change reaches `main` is the caller's to decide.
 
+## Influence: mark
+
+Find the cell for the line in the influence grids at the top of `docs/influences.md`: a row whose line in its table's Features list means the trait, and a column of the same table naming the trait's subject.
+Mark the cell only if exactly one row and one column match and the cell is blank: ✅ for a Like or ❌ for a Dislike, linked to the topic heading holding the line, as in `[✅](#errors)`.
+Then run `nix fmt -- docs/influences.md` to realign the table.
+Leave a marked cell alone, and say in the reply what it holds.
+With no single match, leave the grid alone; never add a row, a column, a table, or a footnote.
+
 ## Influence: land
 
-`/idea`, `/like`, and `/dislike` land each influence alone: create a branch from `main` before running **Influence: write**, then open a pull request holding that one line, or that one extended line, so each influence merges on its own.
+`/idea`, `/like`, and `/dislike` land each influence alone: create a branch from `main`, run **Influence: write**, and for `/like` and `/dislike` run [Influence: mark](#influence-mark), then open a pull request holding that one line, or that one extended line, and its cell, so each influence merges on its own.
 The pull request's description is the author's words verbatim as a quote, then one `Related:` line linking each decision, grilling, or influence section it touches, or `Related: none`.
 
 ## Questions
