@@ -58,3 +58,4 @@ Single-context: one root `CONTEXT.md` and `docs/adr/`, whose records start at AD
 
 `/idea` (`.claude/skills/idea/`) records an idea in the issue tracker, or an influence in `docs/influences.md`, without triaging it.
 `/like` and `/dislike` (`.claude/skills/like/`, `.claude/skills/dislike/`) record an influence whose kind the command names, through `/idea`'s influence steps.
+`/traits` (`.claude/skills/traits/`) asks about one blank cell of the influence grids at a time, recording each answer as a commit, until told to stop.
