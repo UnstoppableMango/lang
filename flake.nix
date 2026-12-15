@@ -127,7 +127,12 @@
             mdformat = {
               enable = true;
               # Design docs carry YAML frontmatter; plain mdformat rewrites it into a heading.
-              plugins = ps: [ ps.mdformat-frontmatter ];
+              # The influence grid is GFM tables with footnotes; plain mdformat escapes footnotes.
+              plugins = ps: [
+                ps.mdformat-frontmatter
+                ps.mdformat-gfm
+                ps.mdformat-footnote
+              ];
             };
             rustfmt = {
               enable = true;
