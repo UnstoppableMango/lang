@@ -12,7 +12,7 @@ The loop only ever fills a blank cell; changing a mark is the author's own edit.
 ## Start
 
 Create one branch from `main` for the session, unless the session already runs on a branch of its own.
-Every answered cell is one commit on it.
+Every answered cell, and every split, is one commit on it.
 
 ## Each iteration
 
@@ -21,15 +21,23 @@ Every answered cell is one commit on it.
 2. If you are sure the subject lacks the feature, mark the cell ➖ yourself, commit it as in step 5, say so in one line, such as "➖ Exceptions in Go: Go has no exceptions.", and pick again without asking.
    When unsure, ask.
 3. Ask in one short message: the table, the feature and its line from the table's Features list, the subject, and "✅, ❌, or 😐? Add a why if you have one."
+   The author may instead drill in, split the row, or skip.
 4. Record the answer:
    - ✅ or ❌: run **Influence: write** in `.claude/skills/idea/SKILL.md` with the kind and the subject fixed, the feature in the subject's own terms as the thing, and the author's why if given; then mark the cell `[✅](#<topic>)` or `[❌](#<topic>)`, linking the heading the entry sits under.
    - 😐: mark the cell 😐, with no link and no entry.
    - Skip: change nothing.
-5. Unless the author skipped, run `nix fmt docs/influences.md` so the table stays aligned, then commit the cell, such as `Mark Exceptions in C# ❌`.
+   - Drill in: describe the feature as the subject has it in a few sentences, with one or more short examples in the subject's own syntax, more for a feature with more to it, then ask about the same cell again.
+     Write nothing, unless the author asks to save it: then, once the author answers, write it as a GitHub footnote after the cell's mark, such as `[✅](#pattern-matching)[^haskell-pattern-guards]` or `😐[^haskell-pattern-guards]`, defined with the others at the end of the file.
+     If the author skips instead, the cell stays blank and the explanation stays in chat; say so in one line.
+   - Split: propose two or more rows that each hold one honest judgement, with a name and a Features-list line each, and adjust them until the author agrees.
+     Replace the row and its Features-list line with them, in the same place and in the same form: a name linking to its `<a name>` anchor, and the anchor on its line.
+     A new row keeps an old cell's ✅ or ❌, with its link and footnote, only where that cell's entry still describes it; every other cell starts blank, including any 😐 or ➖, since the loop re-asks it.
+     Once the split is committed in step 5, pick again rather than re-asking the old cell.
+5. Unless the author skipped, run `nix fmt -- docs/influences.md` so the table stays aligned, then commit the change, such as `Mark Exceptions in C# ❌`, or `Split Pattern matching into Nested patterns and Or-patterns`.
 
 ## Stop
 
 When the author says stop, or the grids have no blank cell, push the branch and open one pull request for the session, unless the session made no commit.
-Its description lists each answered cell with its mark and the author's words, or the one-line reason for a ➖, then one `Related:` line linking each topic section an entry went under, or `Related: none`.
+Its description lists each split, with the rows it made, and each answered cell with its mark and the author's words, or the one-line reason for a ➖, then one `Related:` line linking each topic section an entry went under, or `Related: none`.
 A ➖ the loop marked counts as an answered cell.
 Reply with the pull request's link.
