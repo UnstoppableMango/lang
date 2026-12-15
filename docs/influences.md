@@ -47,7 +47,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 | [Fast compilation](#fast-compilation)               | [✅](#tooling)                  |                                        |                              |                         |              |                                        |                            |               |
 | [Run a file directly](#run-a-file-directly)         | [✅](#tooling)                  | [✅](#tooling)                         |                              |                         |              |                                        |                            |               |
 | [Syntax tree library](#syntax-tree-library)         | [✅](#tooling)                  | [✅](#tooling)                         |                              |                         |              |                                        |                            |               |
-| [Specification first](#specification-first)         |                                 |                                        |                              |                         |              |                                        |                            |               |
+| [Specification first](#specification-first)         | [✅](#tooling)                  |                                        |                              |                         |              |                                        |                            |               |
 | [Compile-time execution](#compile-time-execution)   |                                 |                                        |                              |                         |              | [✅](#compilation-and-metaprogramming) |                            |               |
 | [Explicit FFI boundary](#explicit-ffi-boundary)     |                                 | [✅](#compilation-and-metaprogramming) |                              |                         |              | [✅](#compilation-and-metaprogramming) |                            |               |
 
@@ -149,6 +149,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 - Like, Go and Rust: running one file with no visible build step (`go run`, `cargo script`), so the user never sees a build or its output.
 - Like, Go and Rust: the language's syntax tree as a public, importable library (`go/ast`, `syn`), so a tool needs no parser of its own.
 - Like, C and Scheme: a written specification is the authority, and the compiler is one implementation of it.
+- Like, Go: *The Go Programming Language Specification*, a short spec that defines the language, with several compilers built from it (`gc`, `gccgo`, TinyGo).
 
 ## Compilation and metaprogramming
 
