@@ -20,9 +20,7 @@ Read `CONTEXT.md` for **Idea** and **Influence**, and `docs/agents/issue-tracker
      List open issues and read the likely owners before choosing one.
    - **New idea**: everything else, including an idea whose owner you are unsure of.
 3. Write the record:
-   - **Influence**: on a branch from `main`, add one line under its topic heading in the file's own form (Like or Dislike, the language, the thing, and why), adding the heading if the topic is new.
-     Read Like or Dislike and the language from the author's words.
-     Open a pull request holding that one line, so each influence merges on its own.
+   - **Influence**: follow [Influence: write](#influence-write), then [Influence: land](#influence-land).
    - **Owned idea**: comment on the owner.
    - **New idea**: open an issue labelled `needs-triage` and nothing else, with a short title you write.
      When a possible owner exists, add `May belong to #N.` to the body.
@@ -31,12 +29,24 @@ Read `CONTEXT.md` for **Idea** and **Influence**, and `docs/agents/issue-tracker
 
 The step is done when every idea in the argument has exactly one record and its link.
 
+## Influence: write
+
+Add one line under its topic heading in `docs/influences.md`, in the file's own form: Like or Dislike, the language, the thing, and, when the author gave one, why.
+Add the heading if the topic is new.
+Read Like or Dislike and the language from the author's words, unless the caller fixes them.
+When the trait already has an entry and the author gives a why the entry lacks, extend that line with the why instead of adding a second.
+
+This part writes the file and nothing else; how the change reaches `main` is the caller's to decide.
+
+## Influence: land
+
+`/idea`, `/like`, and `/dislike` land each influence alone: write it on a branch from `main` and open a pull request holding that one line, or that one extended line, so each influence merges on its own.
+
 ## Questions
 
 Ask at most one question per run, and only for what the record cannot exist without:
 
 - what the idea is, when the words leave it unclear;
-- an influence's why, when the author gave none;
 - Like or Dislike, or the language, when neither can be read off.
 
-Everything else, record as given and let the reply's links carry any doubt.
+Everything else, including an influence's missing why, record as given and let the reply's links carry any doubt.
