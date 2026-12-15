@@ -11,6 +11,91 @@ A trait missing from this list is not a dislike.
 Each entry is one line: Like or Dislike, the language, the thing, and, when I gave one, why.
 A topic appears once it has an entry.
 
+The grids below lay the entries out as features against languages, and against runtimes.
+A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature), or blank (not judged yet); a ✅ or ❌ links to the topic holding its entry.
+
+## Languages
+
+| Feature                                             | Go                              | Rust                                   | OCaml                             | Haskell      | TypeScript   | Zig                                    | Nix                        | C#            |
+| --------------------------------------------------- | ------------------------------- | -------------------------------------- | --------------------------------- | ------------ | ------------ | -------------------------------------- | -------------------------- | ------------- |
+| [Uncoloured blocking](#uncoloured-blocking)         | [✅](#concurrency)[^goroutines] |                                        |                                   |              |              |                                        |                            |               |
+| [Optional type](#optional-type)                     |                                 | [✅](#types)                           |                                   |              |              |                                        |                            |               |
+| [Source-relative paths](#source-relative-paths)     |                                 |                                        |                                   |              |              |                                        | [✅](#types)               |               |
+| [Effects in types](#effects-in-types)               |                                 |                                        |                                   | [✅](#types) |              |                                        |                            |               |
+| [I/O handed to main](#io-handed-to-main)            |                                 |                                        |                                   |              |              | [✅](#types)                           |                            |               |
+| [Structural interfaces](#structural-interfaces)     | [✅](#types)                    |                                        |                                   |              | [✅](#types) |                                        |                            |               |
+| [Everyday monads](#everyday-monads)                 |                                 | [✅](#types)                           |                                   | [✅](#types) |              |                                        |                            |               |
+| [Immutable by default](#immutable-by-default)       |                                 | [✅](#paradigm-and-syntax)             |                                   |              |              |                                        |                            |               |
+| [Method-call sugar](#method-call-sugar)             |                                 | [✅](#paradigm-and-syntax)             |                                   |              |              |                                        |                            |               |
+| [Receiver syntax](#receiver-syntax)                 | [✅](#paradigm-and-syntax)      |                                        |                                   |              |              |                                        |                            |               |
+| [Implicit return](#implicit-return)                 |                                 | [✅](#paradigm-and-syntax)             | [✅](#paradigm-and-syntax)        |              |              |                                        |                            |               |
+| [Pipeline operator](#pipeline-operator)             |                                 |                                        | [✅](#paradigm-and-syntax)        |              |              |                                        |                            |               |
+| [Name punning](#name-punning)                       |                                 |                                        |                                   |              |              |                                        | [✅](#paradigm-and-syntax) |               |
+| [Statement terminators](#statement-terminators)     |                                 |                                        |                                   |              |              |                                        |                            |               |
+| [Exhaustiveness checking](#exhaustiveness-checking) |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)           |              |              |                                        |                            |               |
+| [Nested patterns](#nested-patterns)                 |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)           |              |              |                                        |                            |               |
+| [Pattern guards](#pattern-guards)                   |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)           |              |              |                                        |                            |               |
+| [Or-patterns](#or-patterns)                         |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)           |              |              |                                        |                            |               |
+| [Errors as values](#errors-as-values)               | [✅](#errors)                   | [✅](#errors)                          |                                   |              |              |                                        |                            |               |
+| [Exceptions](#exceptions)                           |                                 |                                        |                                   |              |              |                                        |                            | [❌](#errors) |
+| [Directory as package](#directory-as-package)       | [✅](#modules-and-packaging)    |                                        |                                   |              |              |                                        |                            |               |
+| [Acyclic imports](#acyclic-imports)                 | [✅](#modules-and-packaging)    |                                        | [✅](#modules-and-packaging)[^ml] |              |              |                                        |                            |               |
+| [Parameterised modules](#parameterised-modules)     |                                 |                                        | [✅](#modules-and-packaging)      |              |              |                                        |                            |               |
+| [Canonical formatter](#canonical-formatter)         | [✅](#tooling)                  |                                        |                                   |              |              | [✅](#tooling)                         |                            |               |
+| [One-command toolchain](#one-command-toolchain)     | [✅](#tooling)                  |                                        |                                   |              |              |                                        |                            |               |
+| [Minimalism](#minimalism)                           | [✅](#tooling)                  |                                        |                                   |              |              |                                        |                            |               |
+| [Fast compilation](#fast-compilation)               | [✅](#tooling)                  |                                        |                                   |              |              |                                        |                            |               |
+| [Run a file directly](#run-a-file-directly)         | [✅](#tooling)                  | [✅](#tooling)                         |                                   |              |              |                                        |                            |               |
+| [Syntax tree library](#syntax-tree-library)         | [✅](#tooling)                  | [✅](#tooling)                         |                                   |              |              |                                        |                            |               |
+| [Specification first](#specification-first)         |                                 |                                        |                                   |              |              |                                        |                            |               |
+| [Compile-time execution](#compile-time-execution)   |                                 |                                        |                                   |              |              | [✅](#compilation-and-metaprogramming) |                            |               |
+| [Explicit C boundary](#explicit-c-boundary)         |                                 | [✅](#compilation-and-metaprogramming) |                                   |              |              | [✅](#compilation-and-metaprogramming) |                            |               |
+
+### Features
+
+- <a name="uncoloured-blocking"></a>**Uncoloured blocking**: any function can block without being marked, so no async type spreads to its callers.
+- <a name="optional-type"></a>**Optional type**: "nothing" is a value an optional type admits, not a bit pattern every type carries.
+- <a name="source-relative-paths"></a>**Source-relative paths**: a relative path literal resolves against the source file it appears in, not the working directory.
+- <a name="effects-in-types"></a>**Effects in types**: what a function may do, such as I/O, is part of its type.
+- <a name="io-handed-to-main"></a>**I/O handed to main**: the entry point receives the program's I/O as a parameter and passes it down.
+- <a name="structural-interfaces"></a>**Structural interfaces**: a type satisfies an interface by its shape, checked statically, with no declaration.
+- <a name="everyday-monads"></a>**Everyday monads**: monadic types such as optionals and results are ordinary tools, with syntax that makes them friendly.
+- <a name="immutable-by-default"></a>**Immutable by default**: a binding is immutable unless marked mutable where it is made.
+- <a name="method-call-sugar"></a>**Method-call sugar**: `x.f()` is sugar for a function call taking the value first.
+- <a name="receiver-syntax"></a>**Receiver syntax**: a method is declared on its own, naming the value it acts on, with no class around it.
+- <a name="implicit-return"></a>**Implicit return**: a body's trailing expression is its value, with no `return`.
+- <a name="pipeline-operator"></a>**Pipeline operator**: an operator that chains calls in the order they run.
+- <a name="name-punning"></a>**Name punning**: a binding or field takes a name from scope without writing it twice.
+- <a name="statement-terminators"></a>**Statement terminators**: a token such as `;` ends each statement.
+- <a name="exhaustiveness-checking"></a>**Exhaustiveness checking**: the compiler rejects a match that misses a case and names the case.
+- <a name="nested-patterns"></a>**Nested patterns**: a pattern takes apart a value and the values inside it at once.
+- <a name="pattern-guards"></a>**Pattern guards**: a match arm carries a condition beside its pattern.
+- <a name="or-patterns"></a>**Or-patterns**: one arm matches any of several patterns.
+- <a name="errors-as-values"></a>**Errors as values**: a recoverable error is a returned value, kept apart from panics, so a fallible function says so in its signature.
+- <a name="exceptions"></a>**Exceptions**: an error jumps across stack frames to a handler, unseen at the call.
+- <a name="directory-as-package"></a>**Directory as package**: a directory is a package, with no header naming it.
+- <a name="acyclic-imports"></a>**Acyclic imports**: dependencies are explicit and import cycles are rejected.
+- <a name="parameterised-modules"></a>**Parameterised modules**: a module can take another module as a parameter.
+- <a name="canonical-formatter"></a>**Canonical formatter**: one formatter ships with the language, with no configuration.
+- <a name="one-command-toolchain"></a>**One-command toolchain**: building, formatting, testing, docs, and dependencies sit under one command.
+- <a name="minimalism"></a>**Minimalism**: a feature has to earn its place in the language.
+- <a name="fast-compilation"></a>**Fast compilation**: compile speed is a goal, not left to chance.
+- <a name="run-a-file-directly"></a>**Run a file directly**: one file runs with no visible build step.
+- <a name="syntax-tree-library"></a>**Syntax tree library**: the language's syntax tree is a public, importable library.
+- <a name="specification-first"></a>**Specification first**: a written specification is the authority, and a compiler is one implementation of it.
+- <a name="compile-time-execution"></a>**Compile-time execution**: ordinary code runs in the compiler while building.
+- <a name="explicit-c-boundary"></a>**Explicit C boundary**: calling into C crosses a boundary visible where it happens.
+
+## Runtimes
+
+| Feature                                     | Deno                         |
+| ------------------------------------------- | ---------------------------- |
+| [Granted permissions](#granted-permissions) | [✅](#modules-and-packaging) |
+
+### Features
+
+- <a name="granted-permissions"></a>**Granted permissions**: a program gets only the network, filesystem, and other access it is granted.
+
 ## Concurrency
 
 - Like, Go: goroutines and channels, where any function can block without being marked, so no async type spreads to its callers.
@@ -64,3 +149,7 @@ A topic appears once it has an entry.
 
 - Like, Zig: `comptime`, ordinary code the compiler runs while building, so build-time logic needs no second language.
 - Like, Rust and Zig: C interop through an explicit boundary, so crossing into C is visible where it happens.
+
+[^goroutines]: Go reaches it through goroutines and channels: any function may block, and the runtime schedules around it.
+
+[^ml]: The entry names ML; OCaml is the ML with a column.
