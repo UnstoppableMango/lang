@@ -34,13 +34,14 @@ The step is done when every idea in the argument has exactly one record and its 
 Add one line under its topic heading in `docs/influences.md`, in the file's own form: Like or Dislike, the language, the thing, and, when the author gave one, why.
 Add the heading if the topic is new.
 Read Like or Dislike and the language from the author's words, unless the caller fixes them.
-When the trait already has an entry and the author gives a why the entry lacks, extend that line with the why instead of adding a second.
+When an entry already has the same trait, kind, and language, and the author gives a why it lacks, extend that line with the why instead of adding a second; a trait with an entry of the other kind gets its own line.
 
 This part writes the file and nothing else; how the change reaches `main` is the caller's to decide.
 
 ## Influence: land
 
-`/idea`, `/like`, and `/dislike` land each influence alone: write it on a branch from `main` and open a pull request holding that one line, or that one extended line, so each influence merges on its own.
+`/idea`, `/like`, and `/dislike` land each influence alone: create a branch from `main` before running **Influence: write**, then open a pull request holding that one line, or that one extended line, so each influence merges on its own.
+The pull request's description is the author's words verbatim as a quote, then one `Related:` line linking each decision, grilling, or influence section it touches, or `Related: none`.
 
 ## Questions
 
