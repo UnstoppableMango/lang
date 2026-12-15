@@ -16,40 +16,40 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 
 ## Languages
 
-| Feature                                             | Go                              | Rust                                   | OCaml                        | Haskell      | TypeScript   | Zig                                    | Nix                        | C#            |
-| --------------------------------------------------- | ------------------------------- | -------------------------------------- | ---------------------------- | ------------ | ------------ | -------------------------------------- | -------------------------- | ------------- |
-| [Uncoloured blocking](#uncoloured-blocking)         | [✅](#concurrency)[^goroutines] |                                        |                              |              |              |                                        |                            |               |
-| [Optional type](#optional-type)                     |                                 | [✅](#types)                           |                              |              |              |                                        |                            |               |
-| [Source-relative paths](#source-relative-paths)     |                                 |                                        |                              |              |              |                                        | [✅](#types)               |               |
-| [Effects in types](#effects-in-types)               |                                 |                                        |                              | [✅](#types) |              |                                        |                            |               |
-| [I/O handed to main](#io-handed-to-main)            |                                 |                                        |                              |              |              | [✅](#types)                           |                            |               |
-| [Structural interfaces](#structural-interfaces)     | [✅](#types)                    |                                        |                              |              | [✅](#types) |                                        |                            |               |
-| [Everyday monads](#everyday-monads)                 |                                 | [✅](#types)                           |                              | [✅](#types) |              |                                        |                            |               |
-| [Immutable by default](#immutable-by-default)       |                                 | [✅](#paradigm-and-syntax)             |                              |              |              |                                        |                            |               |
-| [Method-call sugar](#method-call-sugar)             |                                 | [✅](#paradigm-and-syntax)             |                              |              |              |                                        |                            |               |
-| [Receiver syntax](#receiver-syntax)                 | [✅](#paradigm-and-syntax)      |                                        |                              |              |              |                                        |                            |               |
-| [Implicit return](#implicit-return)                 |                                 | [✅](#paradigm-and-syntax)             | [✅](#paradigm-and-syntax)   |              |              |                                        |                            |               |
-| [Pipeline operator](#pipeline-operator)             |                                 |                                        | [✅](#paradigm-and-syntax)   |              |              |                                        |                            |               |
-| [Name punning](#name-punning)                       |                                 |                                        |                              |              |              |                                        | [✅](#paradigm-and-syntax) |               |
-| [Statement terminators](#statement-terminators)     |                                 |                                        |                              |              |              |                                        |                            |               |
-| [Exhaustiveness checking](#exhaustiveness-checking) |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |              |              |                                        |                            |               |
-| [Nested patterns](#nested-patterns)                 |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |              |              |                                        |                            |               |
-| [Pattern guards](#pattern-guards)                   |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |              |              |                                        |                            |               |
-| [Or-patterns](#or-patterns)                         |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |              |              |                                        |                            |               |
-| [Errors as values](#errors-as-values)               | [✅](#errors)                   | [✅](#errors)                          |                              |              |              |                                        |                            |               |
-| [Exceptions](#exceptions)                           |                                 |                                        |                              |              |              |                                        |                            | [❌](#errors) |
-| [Directory as package](#directory-as-package)       | [✅](#modules-and-packaging)    |                                        |                              |              |              |                                        |                            |               |
-| [Acyclic imports](#acyclic-imports)                 | [✅](#modules-and-packaging)    |                                        |                              |              |              |                                        |                            |               |
-| [Parameterised modules](#parameterised-modules)     |                                 |                                        | [✅](#modules-and-packaging) |              |              |                                        |                            |               |
-| [Canonical formatter](#canonical-formatter)         | [✅](#tooling)                  |                                        |                              |              |              | [✅](#tooling)                         |                            |               |
-| [One-command toolchain](#one-command-toolchain)     | [✅](#tooling)                  |                                        |                              |              |              |                                        |                            |               |
-| [Minimalism](#minimalism)                           | [✅](#tooling)                  |                                        |                              |              |              |                                        |                            |               |
-| [Fast compilation](#fast-compilation)               | [✅](#tooling)                  |                                        |                              |              |              |                                        |                            |               |
-| [Run a file directly](#run-a-file-directly)         | [✅](#tooling)                  | [✅](#tooling)                         |                              |              |              |                                        |                            |               |
-| [Syntax tree library](#syntax-tree-library)         | [✅](#tooling)                  | [✅](#tooling)                         |                              |              |              |                                        |                            |               |
-| [Specification first](#specification-first)         |                                 |                                        |                              |              |              |                                        |                            |               |
-| [Compile-time execution](#compile-time-execution)   |                                 |                                        |                              |              |              | [✅](#compilation-and-metaprogramming) |                            |               |
-| [Explicit FFI boundary](#explicit-ffi-boundary)     |                                 | [✅](#compilation-and-metaprogramming) |                              |              |              | [✅](#compilation-and-metaprogramming) |                            |               |
+| Feature                                             | Go                              | Rust                                   | OCaml                        | Haskell                      | TypeScript                 | Zig                                    | Nix                        | C#            |
+| --------------------------------------------------- | ------------------------------- | -------------------------------------- | ---------------------------- | ---------------------------- | -------------------------- | -------------------------------------- | -------------------------- | ------------- |
+| [Uncoloured blocking](#uncoloured-blocking)         | [✅](#concurrency)[^goroutines] |                                        |                              |                              | ➖                         |                                        |                            |               |
+| [Optional type](#optional-type)                     | ➖                              | [✅](#types)                           |                              |                              |                            |                                        |                            |               |
+| [Source-relative paths](#source-relative-paths)     |                                 |                                        |                              |                              |                            |                                        | [✅](#types)               |               |
+| [Effects in types](#effects-in-types)               |                                 | [✅](#types)                           |                              | [✅](#types)                 |                            |                                        |                            |               |
+| [I/O handed to main](#io-handed-to-main)            |                                 |                                        |                              |                              |                            | [✅](#types)                           |                            |               |
+| [Structural interfaces](#structural-interfaces)     | [✅](#types)                    |                                        |                              |                              | [✅](#types)               |                                        |                            |               |
+| [Everyday monads](#everyday-monads)                 |                                 | [✅](#types)                           |                              | [✅](#types)                 |                            |                                        |                            |               |
+| [Immutable by default](#immutable-by-default)       |                                 | [✅](#paradigm-and-syntax)             | [✅](#paradigm-and-syntax)   |                              |                            |                                        | [✅](#paradigm-and-syntax) | ➖            |
+| [Method-call sugar](#method-call-sugar)             |                                 | [✅](#paradigm-and-syntax)             |                              |                              |                            | [✅](#paradigm-and-syntax)             |                            |               |
+| [Receiver syntax](#receiver-syntax)                 | [✅](#paradigm-and-syntax)      |                                        |                              |                              |                            |                                        |                            |               |
+| [Implicit return](#implicit-return)                 |                                 | [✅](#paradigm-and-syntax)             | [✅](#paradigm-and-syntax)   |                              | [✅](#paradigm-and-syntax) |                                        | [✅](#paradigm-and-syntax) |               |
+| [Pipeline operator](#pipeline-operator)             |                                 |                                        | [✅](#paradigm-and-syntax)   |                              | ➖                         |                                        |                            |               |
+| [Name punning](#name-punning)                       |                                 |                                        | [✅](#paradigm-and-syntax)   |                              |                            | ➖                                     | [✅](#paradigm-and-syntax) |               |
+| [Statement terminators](#statement-terminators)     |                                 |                                        | [✅](#paradigm-and-syntax)   |                              |                            |                                        |                            |               |
+| [Exhaustiveness checking](#exhaustiveness-checking) |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      | [✅](#pattern-matching)      |                            |                                        |                            |               |
+| [Nested patterns](#nested-patterns)                 | ➖                              | [✅](#pattern-matching)                | [✅](#pattern-matching)      |                              |                            |                                        |                            |               |
+| [Pattern guards](#pattern-guards)                   |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      | [✅](#pattern-matching)      |                            |                                        |                            |               |
+| [Or-patterns](#or-patterns)                         |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |                              | 😐                         | [✅](#pattern-matching)                |                            |               |
+| [Errors as values](#errors-as-values)               | [✅](#errors)                   | [✅](#errors)                          |                              |                              |                            |                                        | ➖                         |               |
+| [Exceptions](#exceptions)                           |                                 |                                        |                              |                              |                            |                                        |                            | [❌](#errors) |
+| [Directory as package](#directory-as-package)       | [✅](#modules-and-packaging)    |                                        |                              | ➖                           |                            |                                        |                            |               |
+| [Acyclic imports](#acyclic-imports)                 | [✅](#modules-and-packaging)    |                                        |                              | [✅](#modules-and-packaging) |                            |                                        |                            |               |
+| [Parameterised modules](#parameterised-modules)     |                                 |                                        | [✅](#modules-and-packaging) |                              |                            |                                        |                            |               |
+| [Canonical formatter](#canonical-formatter)         | [✅](#tooling)                  |                                        |                              |                              |                            | [✅](#tooling)                         |                            |               |
+| [One-command toolchain](#one-command-toolchain)     | [✅](#tooling)                  |                                        |                              |                              |                            | [✅](#tooling)                         |                            |               |
+| [Minimalism](#minimalism)                           | [✅](#tooling)                  |                                        |                              |                              |                            |                                        |                            |               |
+| [Fast compilation](#fast-compilation)               | [✅](#tooling)                  |                                        |                              |                              |                            |                                        |                            |               |
+| [Run a file directly](#run-a-file-directly)         | [✅](#tooling)                  | [✅](#tooling)                         |                              |                              |                            |                                        |                            |               |
+| [Syntax tree library](#syntax-tree-library)         | [✅](#tooling)                  | [✅](#tooling)                         |                              |                              |                            |                                        |                            |               |
+| [Specification first](#specification-first)         | [✅](#tooling)                  |                                        |                              |                              |                            |                                        |                            |               |
+| [Compile-time execution](#compile-time-execution)   |                                 |                                        |                              |                              |                            | [✅](#compilation-and-metaprogramming) |                            |               |
+| [Explicit FFI boundary](#explicit-ffi-boundary)     |                                 | [✅](#compilation-and-metaprogramming) |                              |                              |                            | [✅](#compilation-and-metaprogramming) |                            |               |
 
 ### Features
 
@@ -105,6 +105,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 - Like, Rust and Kotlin: optionality as a real type (`Option<T>`, `T?`), so "nothing" is a value the type admits rather than a bit pattern every type carries.
 - Like, Nix: paths as their own type, where a relative path like `./data.json` is relative to the source file it appears in, not to the directory the program runs from, so it means the same thing wherever the program runs.
 - Like, Haskell, Koka, and Unison: purity tracked in the type (`IO`, effect systems), so what a function may do is part of what it says.
+- Like, Rust: the effects its signatures do carry, as keywords (`async fn` may suspend, `unsafe fn` has invariants for the caller, `const fn` can run at compile time).
 - Like, Zig: "juicy main", where `main` is handed the program's I/O (`std.process.Init`, with its allocator, arguments, and environment) as a parameter, so I/O is defined explicitly at the program's entry point and passed down from there.
 - Like, Go and TypeScript: structural interfaces satisfied with no declaration and checked statically, so a type conforms by its shape, with no association to keep in sync.
 - Like, Rust, Haskell, and Swift: everyday monadic types (`Option`, `Result`, comprehensions) as friendly tools rather than abstractions to fear.
@@ -112,16 +113,26 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 ## Paradigm and syntax
 
 - Like, Rust: immutable by default, with `mut` required to mutate a binding, so the common case of mutation is visible where the binding is made.
+- Like, OCaml: every `let` binding is immutable, a record field only changes when declared `mutable`, and changing state goes in a `ref`.
+- Like, Nix: nothing is ever mutable, so changing a value means building a new one (`base // { b = 3; }`, overlays).
 - Like, Rust and D: a method call is sugar for a function call taking the value first (Rust's `x.foo()` is `Type::foo(x)`, D's uniform function call syntax), so there is one mechanism with two spellings.
+- Like, Zig: `x.f()` as sugar for calling a function declared in the value's own type with the value first (`list.append(x)` is `ArrayList.append(&list, x)`).
 - Like, Go: receiver syntax (`func (s Stack) Push(x int)`), where a method is a function declared on its own with the value it acts on named before its name, so functionality is associated with state without a class to hold both.
 - Like, OCaml and Rust: a function body's trailing expression is its return value, with no `return` needed for the common case.
+- Like, TypeScript: an arrow function with an expression body returns it, with no `return` (`(x: number) => x * 2`).
+- Like, Nix: no statements and no `return`, so a function's body is one expression, with `let ... in` putting bindings ahead of it.
 - Like, F#, Elixir, and OCaml: the `|>` pipeline operator, which reads a chain of calls in the order it runs.
 - Like, Nix: `inherit`, which brings a name from an outer scope into an attribute set or `let` without writing it twice (`inherit x;` instead of `x = x;`), so passing a value along under its own name costs nothing.
+- Like, OCaml: field and label punning, where `{ x; y }` is `{ x = x; y = y }` and `f ~x` is `f ~x:x`.
 - Dislike: semicolons, a terminator the parser could do without.
+- Like, OCaml: `;` separates expressions in a sequence rather than ending statements, and `;;` is optional in files.
 
 ## Pattern matching
 
 - Like, OCaml and Rust: exhaustiveness checking, nested destructuring, guards, and or-patterns, so a match takes a value apart in one place and the compiler says which case is missing.
+- Like, Zig: a `switch` prong listing several values or ranges (`.red, .green => go()`).
+- Like, Haskell: guards after `|` in `case` arms and function equations, with pattern guards that bind (`| Just age <- lookup name db, age >= 18`).
+- Like, Haskell: GHC's `-Wincomplete-patterns`, which names the cases a match misses (an error under `-Werror`).
 
 ## Errors
 
@@ -132,6 +143,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 
 - Like, Go: a directory is a package, with no header line to keep in sync with the file's location.
 - Like, Go and ML: explicit dependencies, with import cycles rejected, so the dependency graph stays a graph a reader can follow.
+- Like, Haskell: GHC rejects module import cycles, leaving `.hs-boot` files as a deliberate escape hatch.
 - Like, OCaml: applicative functors and the ML module system, worth studying for how modules can be parameterised.
 - Like, Deno: a program gets only the network, filesystem, and other access it is granted, so what code can do is visible before it runs.
 
@@ -139,11 +151,13 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 
 - Like, Go and Zig: one canonical formatter shipped with the language, with no configuration, so there is nothing to argue about.
 - Like, Go: the whole toolchain under one command (build, format, test, vet, docs, dependencies).
+- Like, Zig: one `zig` binary for building, running, testing, formatting, fetching dependencies, and docs, with a bundled C compiler and a build script written in Zig.
 - Like, Go: its simplicity philosophy, where a feature has to earn its place.
 - Like, Go: fast compilation, kept as a goal rather than left to chance.
 - Like, Go and Rust: running one file with no visible build step (`go run`, `cargo script`), so the user never sees a build or its output.
 - Like, Go and Rust: the language's syntax tree as a public, importable library (`go/ast`, `syn`), so a tool needs no parser of its own.
 - Like, C and Scheme: a written specification is the authority, and the compiler is one implementation of it.
+- Like, Go: *The Go Programming Language Specification*, a short spec that defines the language, with several compilers built from it (`gc`, `gccgo`, TinyGo).
 
 ## Compilation and metaprogramming
 
