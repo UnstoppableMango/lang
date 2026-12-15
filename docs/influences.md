@@ -8,7 +8,7 @@ A decision may cite an influence, and its candidates may say which influences th
 Likes may pull in different directions: I can draw on one in one place and another elsewhere, and two such Likes are not a tension.
 A trait missing from this list is not a dislike.
 
-Each entry is one line: Like or Dislike, the language, the thing, and why.
+Each entry is one line: Like or Dislike, the language, the thing, and, when I gave one, why.
 A topic appears once it has an entry.
 
 ## Concurrency
