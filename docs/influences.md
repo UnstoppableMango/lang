@@ -26,7 +26,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 | [Structural interfaces](#structural-interfaces)     | [✅](#types)                    |                                        |                              |              | [✅](#types) |                                        |                            |               |
 | [Everyday monads](#everyday-monads)                 |                                 | [✅](#types)                           |                              | [✅](#types) |              |                                        |                            |               |
 | [Immutable by default](#immutable-by-default)       |                                 | [✅](#paradigm-and-syntax)             |                              |              |              |                                        |                            |               |
-| [Method-call sugar](#method-call-sugar)             |                                 | [✅](#paradigm-and-syntax)             |                              |              |              |                                        |                            |               |
+| [Method-call sugar](#method-call-sugar)             |                                 | [✅](#paradigm-and-syntax)             |                              |              |              | [✅](#paradigm-and-syntax)             |                            |               |
 | [Receiver syntax](#receiver-syntax)                 | [✅](#paradigm-and-syntax)      |                                        |                              |              |              |                                        |                            |               |
 | [Implicit return](#implicit-return)                 |                                 | [✅](#paradigm-and-syntax)             | [✅](#paradigm-and-syntax)   |              |              |                                        |                            |               |
 | [Pipeline operator](#pipeline-operator)             |                                 |                                        | [✅](#paradigm-and-syntax)   |              |              |                                        |                            |               |
@@ -113,6 +113,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 
 - Like, Rust: immutable by default, with `mut` required to mutate a binding, so the common case of mutation is visible where the binding is made.
 - Like, Rust and D: a method call is sugar for a function call taking the value first (Rust's `x.foo()` is `Type::foo(x)`, D's uniform function call syntax), so there is one mechanism with two spellings.
+- Like, Zig: `x.f()` as sugar for calling a function declared in the value's own type with the value first (`list.append(x)` is `ArrayList.append(&list, x)`).
 - Like, Go: receiver syntax (`func (s Stack) Push(x int)`), where a method is a function declared on its own with the value it acts on named before its name, so functionality is associated with state without a class to hold both.
 - Like, OCaml and Rust: a function body's trailing expression is its return value, with no `return` needed for the common case.
 - Like, F#, Elixir, and OCaml: the `|>` pipeline operator, which reads a chain of calls in the order it runs.
