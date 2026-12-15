@@ -35,7 +35,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 | [Exhaustiveness checking](#exhaustiveness-checking) |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |              |              |                                        |                            |               |
 | [Nested patterns](#nested-patterns)                 |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |              |              |                                        |                            |               |
 | [Pattern guards](#pattern-guards)                   |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |              |              |                                        |                            |               |
-| [Or-patterns](#or-patterns)                         |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |              |              |                                        |                            |               |
+| [Or-patterns](#or-patterns)                         |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |              |              | [✅](#pattern-matching)                |                            |               |
 | [Errors as values](#errors-as-values)               | [✅](#errors)                   | [✅](#errors)                          |                              |              |              |                                        |                            |               |
 | [Exceptions](#exceptions)                           |                                 |                                        |                              |              |              |                                        |                            | [❌](#errors) |
 | [Directory as package](#directory-as-package)       | [✅](#modules-and-packaging)    |                                        |                              |              |              |                                        |                            |               |
@@ -124,6 +124,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 ## Pattern matching
 
 - Like, OCaml and Rust: exhaustiveness checking, nested destructuring, guards, and or-patterns, so a match takes a value apart in one place and the compiler says which case is missing.
+- Like, Zig: a `switch` prong listing several values or ranges (`.red, .green => go()`).
 
 ## Errors
 
