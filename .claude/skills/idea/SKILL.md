@@ -20,7 +20,7 @@ Read `CONTEXT.md` for **Idea** and **Influence**, and `docs/agents/issue-tracker
      List open issues and read the likely owners before choosing one.
    - **New idea**: everything else, including an idea whose owner you are unsure of.
 3. Write the record:
-   - **Influence**: follow [Influence: write](#influence-write), then [Influence: land](#influence-land).
+   - **Influence**: follow [Influence: land](#influence-land), which runs [Influence: write](#influence-write) on its branch.
    - **Owned idea**: comment on the owner.
    - **New idea**: open an issue labelled `needs-triage` and nothing else, with a short title you write.
      When a possible owner exists, add `May belong to #N.` to the body.
