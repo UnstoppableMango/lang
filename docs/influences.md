@@ -14,6 +14,16 @@ A topic appears once it has an entry.
 The grids below mark features against languages and against runtimes.
 A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature), or blank (not judged yet); a ✅ or ❌ links to the topic holding its entry.
 
+## Tools
+
+| Feature                 | Git | Nix | cargo |
+| ----------------------- | --- | --- | ----- |
+| [Lockfiles](#lockfiles) |     |     |       |
+
+### Features
+
+- <a name="lockfiles"></a>**Lockfiles**: a committed file pins the exact version of every dependency, so a build is reproducible.
+
 ## Languages
 
 | Feature                                             | Go                              | Rust                                   | OCaml                        | Haskell                                | TypeScript                 | Zig                                    | Nix                        | C#             | F#  |
