@@ -2,8 +2,8 @@
 
 A general-purpose programming language, designed from scratch and deliberately slowly.
 
-There is no spec yet.
-The compiler, `unmangc`, is written in Rust and compiles `hack/hello.lang` end to end; everything past that is still being designed.
+The [language spec](docs/spec.md) is the authority on what the language is, and it is empty so far (ADR-0002).
+The compiler, `unmangc`, is written in Rust and compiles `hack/hello.lang` end to end, ahead of the spec; everything past that is still being designed.
 
 ## Principles
 
@@ -47,7 +47,6 @@ The foundational decisions are open, and only an ADR in `docs/adr/` closing its 
 - [Paradigm](https://github.com/UnstoppableMango/lang/issues/99)
 - [Concurrency model](https://github.com/UnstoppableMango/lang/issues/100)
 - [Pattern matching semantics](https://github.com/UnstoppableMango/lang/issues/101)
-- [Spec as the authority](https://github.com/UnstoppableMango/lang/issues/156)
 
 Until then, a milestone may take a provisional stand on one, marked visibly where it is assumed, so the language can grow without waiting on it.
 Smaller choices about a single construct are construct decisions, each an ADR that a later one may supersede.

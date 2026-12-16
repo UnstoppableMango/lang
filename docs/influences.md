@@ -8,6 +8,16 @@ A decision may cite an influence, and its candidates may say which influences th
 Likes may pull in different directions: I can draw on one in one place and another elsewhere, and two such Likes are not a tension.
 A trait missing from this list is not a dislike.
 
+Influences guide the [language spec](spec.md), and the spec may depart from one (ADR-0002).
+Whether an influence is wrong (it no longer says what I think of the trait, or misreads the language) and whether the spec departs from it are separate questions:
+
+- Correct, and the spec follows it: the ADR cites it.
+- Correct, and the spec departs: the ADR says "Departs from" it with a short why, and the entry links that ADR.
+- Wrong, and the spec departs: I fix or drop the entry, and the ADR keeps its "Departs from" line.
+- Wrong, and the spec follows it: I fix or drop the entry, and each ADR citing it gets a `needs-triage` issue, since the spec may rest on a bad reason.
+
+An influence found after the spec took its direction is weighed against the spec, added the usual way, and linked to the ADR it bears on.
+
 Each entry is one line: Like or Dislike, the language, the thing, and, when I gave one, why.
 A topic appears once it has an entry.
 

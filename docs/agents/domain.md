@@ -16,7 +16,9 @@ The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codeb
 
 ## New work
 
-- A feature: a spec issue (`/to-spec`), broken into ticket issues with blocked-by links (`/to-tickets`).
+- A feature: a slice (`/to-spec`), broken into ticket issues with blocked-by links (`/to-tickets`); in this repo `/to-spec` writes a slice, and "spec" means `docs/spec.md`.
+- A language behavior: a requirement in `docs/spec.md`, landed with the ADR that accepts it; code ahead of it is an experiment behind a feature flag (ADR-0002).
+- A compiler behavior: a line in `docs/compiler.md`, in the same pull request as the code.
 - A decision that is hard to reverse: an ADR in `docs/adr/` (`/domain-modeling`), numbered from ADR-0001.
 - A term: `CONTEXT.md`.
 
@@ -29,6 +31,7 @@ The foundational decisions (paradigm, compilation model, memory strategy, concur
 Only an ADR closing its issue settles one.
 A milestone may take a provisional stand on one: say so in the ADR that needs it, mark it at each place in the code it shapes, and link the foundational issue, so the stand is found again when that decision lands.
 Never present a provisional stand as the decision.
+An ADR that departs from an influence says so in a "Departs from <influence>: why" line, and one no influence covers says "No influence covers this" and lists the decisions guiding it.
 A construct decision (how one construct is spelled or behaves) is an ADR like any other; a later ADR may supersede it.
 Read the issue before asking one of its questions again.
 Read `docs/influences.md` too, and cite the entries that bear on the decision.
