@@ -52,7 +52,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 | [Nested patterns](#nested-patterns)                 | ➖                              | [✅](#pattern-matching)                | [✅](#pattern-matching)      |                                        |                            |                                        |                            |                |               |
 | [Pattern guards](#pattern-guards)                   |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      | [✅](#pattern-matching)                |                            |                                        |                            |                |               |
 | [Or-patterns](#or-patterns)                         |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |                                        | 😐                         | [✅](#pattern-matching)                |                            |                |               |
-| [Errors as values](#errors-as-values)               | [✅](#errors)                   | [✅](#errors)                          |                              |                                        |                            |                                        | ➖                         |                | [✅](#errors) |
+| [Errors as values](#errors-as-values)               | [✅](#errors)                   | [✅](#errors)                          |                              |                                        | [❌](#errors)              |                                        | ➖                         |                | [✅](#errors) |
 | [Exceptions](#exceptions)                           |                                 |                                        |                              | 😐                                     |                            |                                        |                            | [❌](#errors)  |               |
 | [Directory as package](#directory-as-package)       | [✅](#modules-and-packaging)    |                                        |                              | ➖                                     |                            |                                        |                            |                |               |
 | [Acyclic imports](#acyclic-imports)                 | [✅](#modules-and-packaging)    |                                        |                              | [✅](#modules-and-packaging)           |                            |                                        |                            |                |               |
@@ -169,6 +169,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 
 - Like, Rust and Go: recoverable errors as values, kept apart from panics, so a function that can fail says so in its signature.
 - Like, F#: `Result<'T, 'E>` returned from a fallible function, composed with a `result { }` computation expression.
+- Dislike, TypeScript: errors as values only by convention beside `throw`, where a thrown error is `unknown` and leaves no trace in the signature.
 - Dislike, Java, C#, and Python: exceptions, control flow that jumps across stack frames unseen.
 
 ## Modules and packaging
