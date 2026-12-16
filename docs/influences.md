@@ -19,7 +19,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 | Feature                                     | Git | Nix | cargo |
 | ------------------------------------------- | --- | --- | ----- |
 | [Reproducible builds](#reproducible-builds) | ➖  |     |       |
-| [Lockfiles](#lockfiles)                     |     |     |       |
+| [Lockfiles](#lockfiles)                     | 😐  |     |       |
 
 ### Features
 
