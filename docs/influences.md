@@ -30,7 +30,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 
 | Feature                                             | Go                              | Rust                                   | OCaml                        | Haskell                                | TypeScript                 | Zig                                    | Nix                        | C#                         | F#                      |
 | --------------------------------------------------- | ------------------------------- | -------------------------------------- | ---------------------------- | -------------------------------------- | -------------------------- | -------------------------------------- | -------------------------- | -------------------------- | ----------------------- |
-| [Garbage collection](#garbage-collection)           |                                 |                                        |                              |                                        |                            |                                        |                            |                            |                         |
+| [Garbage collection](#garbage-collection)           |                                 |                                        |                              |                                        |                            |                                        |                            |                            | [❌](#memory)           |
 | [Uncoloured blocking](#uncoloured-blocking)         | [✅](#concurrency)[^goroutines] | [❌](#concurrency)                     |                              | [✅](#concurrency)                     | ➖                         | [✅](#concurrency)                     |                            |                            |                         |
 | [Optional type](#optional-type)                     | ➖                              | [✅](#types)                           |                              |                                        |                            |                                        |                            | [✅](#types)               |                         |
 | [Source-relative paths](#source-relative-paths)     |                                 |                                        |                              |                                        |                            |                                        | [✅](#types)               | ➖                         | [❌](#types)            |
@@ -117,6 +117,10 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 ### Features
 
 - <a name="granted-permissions"></a>**Granted permissions**: a program gets only the network, filesystem, and other access it is granted.
+
+## Memory
+
+- Dislike, F#: .NET's runtime garbage collector, a heavy runtime with pauses shared with all of .NET.
 
 ## Concurrency
 
