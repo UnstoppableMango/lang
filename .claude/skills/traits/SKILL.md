@@ -21,8 +21,10 @@ Every answered cell, every split, and every addition from Discover is one commit
    If it lists nothing, run it without arguments: when that also lists nothing, every cell is filled, so say so and stop; otherwise pick from that list and say the only blanks left share the last pick's feature or subject.
 2. If you are sure the subject lacks the feature, mark the cell ➖ yourself, commit it as in step 5, say so in one line, such as "➖ Exceptions in Go: Go has no exceptions.", and pick again without asking.
    When unsure, ask.
-3. Ask about the table, the feature and its line from the table's Features list, and the subject, offering ✅ Like, ❌ Dislike, and 😐 Neutral.
+3. Ask about the table, the feature and its line from the table's Features list, and the subject, with a short example of the feature in the subject's own syntax, offering ✅ Like, ❌ Dislike, and 😐 Neutral.
    Ask through the harness's structured choice tool, such as `AskUserQuestion` or a decision card, with those three options and free text for anything else; without one, ask in one short message, inviting a why.
+   Use each option's description to say what that mark means for this feature as the subject has it, such as "Draw on Rust's exhaustive `match`: every variant handled or it won't compile."
+   Put whatever the tool has no room for, such as the example, in a message beside it.
    The author may add a why to a mark, or instead drill in, split the row, or skip.
 4. Record the answer:
    - ✅ or ❌: run **Influence: write** in `.claude/skills/idea/SKILL.md` with the kind and the subject fixed, the feature in the subject's own terms as the thing, and the author's why if given; then mark the cell `[✅](#<topic>)` or `[❌](#<topic>)`, linking the heading the entry sits under.
