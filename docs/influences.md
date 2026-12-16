@@ -16,12 +16,14 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 
 ## Tools
 
-| Feature                 | Git | Nix | cargo |
-| ----------------------- | --- | --- | ----- |
-| [Lockfiles](#lockfiles) |     |     |       |
+| Feature                                     | Git | Nix | cargo |
+| ------------------------------------------- | --- | --- | ----- |
+| [Reproducible builds](#reproducible-builds) |     |     |       |
+| [Lockfiles](#lockfiles)                     |     |     |       |
 
 ### Features
 
+- <a name="reproducible-builds"></a>**Reproducible builds**: the same inputs build the same output on any machine.
 - <a name="lockfiles"></a>**Lockfiles**: a committed file pins the exact version of every dependency, so a build is reproducible.
 
 ## Languages
