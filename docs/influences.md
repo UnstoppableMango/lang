@@ -64,6 +64,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 | [Run a file directly](#run-a-file-directly)         | [✅](#tooling)                  | [✅](#tooling)                         |                              |                                        |                            |                                        |                            |                |     |
 | [Syntax tree library](#syntax-tree-library)         | [✅](#tooling)                  | [✅](#tooling)                         |                              |                                        |                            |                                        |                            |                |     |
 | [Specification first](#specification-first)         | [✅](#tooling)                  |                                        |                              |                                        |                            |                                        |                            |                |     |
+| [Macros](#macros)                                   |                                 |                                        |                              |                                        |                            |                                        |                            |                |     |
 | [Compile-time execution](#compile-time-execution)   |                                 |                                        |                              |                                        |                            | [✅](#compilation-and-metaprogramming) |                            |                |     |
 | [Explicit FFI boundary](#explicit-ffi-boundary)     |                                 | [✅](#compilation-and-metaprogramming) |                              | [✅](#compilation-and-metaprogramming) |                            | [✅](#compilation-and-metaprogramming) |                            |                |     |
 
@@ -103,6 +104,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 - <a name="run-a-file-directly"></a>**Run a file directly**: one file runs with no visible build step.
 - <a name="syntax-tree-library"></a>**Syntax tree library**: the language's syntax tree is a public, importable library.
 - <a name="specification-first"></a>**Specification first**: a written specification is the authority, and a compiler is one implementation of it.
+- <a name="macros"></a>**Macros**: code that writes code, run by the compiler on the syntax tree.
 - <a name="compile-time-execution"></a>**Compile-time execution**: ordinary code runs in the compiler while building.
 - <a name="explicit-ffi-boundary"></a>**Explicit FFI boundary**: calling into another language, such as C, crosses a boundary visible where it happens.
 
