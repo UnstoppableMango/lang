@@ -18,7 +18,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 
 | Feature                                             | Go                              | Rust                                   | OCaml                        | Haskell                                | TypeScript                 | Zig                                    | Nix                        | C#             |
 | --------------------------------------------------- | ------------------------------- | -------------------------------------- | ---------------------------- | -------------------------------------- | -------------------------- | -------------------------------------- | -------------------------- | -------------- |
-| [Uncoloured blocking](#uncoloured-blocking)         | [✅](#concurrency)[^goroutines] |                                        |                              |                                        | ➖                         |                                        |                            |                |
+| [Uncoloured blocking](#uncoloured-blocking)         | [✅](#concurrency)[^goroutines] |                                        |                              | [✅](#concurrency)                     | ➖                         |                                        |                            |                |
 | [Optional type](#optional-type)                     | ➖                              | [✅](#types)                           |                              |                                        |                            |                                        |                            | [✅](#types)   |
 | [Source-relative paths](#source-relative-paths)     |                                 |                                        |                              |                                        |                            |                                        | [✅](#types)               |                |
 | [Effects in types](#effects-in-types)               |                                 | [✅](#types)                           |                              | [✅](#types)                           |                            |                                        |                            |                |
@@ -99,6 +99,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 ## Concurrency
 
 - Like, Go: goroutines and channels, where any function can block without being marked, so no async type spreads to its callers.
+- Like, Haskell: GHC's green threads, where any `IO` action can block and the runtime schedules around it, so no async type spreads to its callers.
 
 ## Types
 
