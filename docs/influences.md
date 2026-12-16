@@ -18,6 +18,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 
 | Feature                                             | Go                              | Rust                                   | OCaml                        | Haskell                                | TypeScript                 | Zig                                    | Nix                        | C#             |
 | --------------------------------------------------- | ------------------------------- | -------------------------------------- | ---------------------------- | -------------------------------------- | -------------------------- | -------------------------------------- | -------------------------- | -------------- |
+| [Garbage collection](#garbage-collection)           |                                 |                                        |                              |                                        |                            |                                        |                            |                |
 | [Uncoloured blocking](#uncoloured-blocking)         | [✅](#concurrency)[^goroutines] |                                        |                              | [✅](#concurrency)                     | ➖                         |                                        |                            |                |
 | [Optional type](#optional-type)                     | ➖                              | [✅](#types)                           |                              |                                        |                            |                                        |                            | [✅](#types)   |
 | [Source-relative paths](#source-relative-paths)     |                                 |                                        |                              |                                        |                            |                                        | [✅](#types)               |                |
@@ -55,6 +56,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 
 ### Features
 
+- <a name="garbage-collection"></a>**Garbage collection**: unreachable memory is reclaimed by a runtime collector, with no frees in the code.
 - <a name="uncoloured-blocking"></a>**Uncoloured blocking**: any function can block without being marked, so no async type spreads to its callers.
 - <a name="optional-type"></a>**Optional type**: "nothing" is a value an optional type admits, not a bit pattern every type carries.
 - <a name="source-relative-paths"></a>**Source-relative paths**: a relative path literal resolves against the source file it appears in, not the working directory.
