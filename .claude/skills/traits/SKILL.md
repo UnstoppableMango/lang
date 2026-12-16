@@ -49,21 +49,24 @@ Grow the grids instead of filling them.
 First sweep the blanks `blanks.sh` lists for subjects certainly lacking their feature, and mark each ➖ with `mark.sh`, recording a one-line reason; leave an arguable absence blank for the loop to ask.
 Say how many cells the sweep marked in one line, then go on.
 
-1. Propose one addition at a time, or take one the author describes:
+1. Gather a batch of additions, about five to ten, plus any the author describes:
    - a feature: a name that fits every column of its table, one line in the style of the table's Features list, and which of its subjects have it, to help the author judge it, though its cells still land blank;
    - a subject: a new column of the domain's kind, such as a language or a tool, which the author confirms they have used;
    - a table: a new domain, such as Tools, with its first subjects and features.
 
    Read the grids first, and never propose a feature, subject, or table already there under any name.
-2. The author accepts, renames, or rejects it; on a rename, use the author's name.
-3. Land an accepted one blank:
+2. Present the whole batch in one message as a numbered list, each item giving its kind, its name, its one line, and a short example: for a feature, a snippet in a subject that has it; for a subject, how it would answer a row or two; for a table, its first subjects and features.
+   Then ask once through the harness's structured choice tool, such as `AskUserQuestion` or a decision card, offering Approve all, Review one by one, and Stop, with free text for edits such as "drop 3, rename 5 to Effect handlers"; without one, ask in the same message.
+   Approve all accepts every item; free text accepts every item but those it drops, and takes the author's name for each rename; Review one by one asks about each item in turn, accept, rename, or reject; Stop lands nothing from the batch and runs [Stop](#stop), while free text holding edits and a word to stop, such as "drop 2, stop", lands the rest first.
+   A subject is accepted only once the author confirms they have used it, which approving the batch does.
+3. Land each accepted one blank:
    - feature: a row beside the rows nearest its topic, its name linking `#<anchor>`, and a matching `<a name="<anchor>"></a>**<Name>**: <line>` at the same place in the table's Features list, where the anchor is the name in kebab case and must not match any heading's anchor;
    - subject: a column at the end of the header, with a blank cell in every row;
    - table: a `## <Domain>` section before the first topic section, holding its table, with its header and `| -` separator rows, and a `### Features` list.
 
    Then mark ➖ each cell of a new feature or subject whose subject certainly lacks the feature, as the sweep does.
 
-Keep proposing until the author says stop or runs out of additions, which ends the session as below, or asks to fill cells, which returns to [Each iteration](#each-iteration).
+Then gather the next batch, until the author says stop or runs out of additions, which ends the session as below, or asks to fill cells, which returns to [Each iteration](#each-iteration).
 
 ## Stop
 
