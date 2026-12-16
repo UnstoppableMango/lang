@@ -66,7 +66,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 | [Specification first](#specification-first)         | [✅](#tooling)                  |                                        |                              |                                        |                            |                                        |                            |                |               |
 | [Macros](#macros)                                   |                                 |                                        |                              |                                        |                            |                                        |                            |                |               |
 | [Compile-time execution](#compile-time-execution)   |                                 |                                        |                              |                                        |                            | [✅](#compilation-and-metaprogramming) |                            |                |               |
-| [Explicit FFI boundary](#explicit-ffi-boundary)     |                                 | [✅](#compilation-and-metaprogramming) |                              | [✅](#compilation-and-metaprogramming) |                            | [✅](#compilation-and-metaprogramming) |                            |                |               |
+| [Explicit FFI boundary](#explicit-ffi-boundary)     |                                 | [✅](#compilation-and-metaprogramming) |                              | [✅](#compilation-and-metaprogramming) |                            | [✅](#compilation-and-metaprogramming) |                            | 😐             |               |
 
 ### Features
 
