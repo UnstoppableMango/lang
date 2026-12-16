@@ -1,6 +1,7 @@
 ---
 name: traits
 description: Run the influence grid loop, asking the author about one blank cell of docs/influences.md at a time until told to stop, or grow the grids with new features, subjects, and tables. Use when the user invokes /traits or /traits discover.
+model: claude-sonnet-5-5
 ---
 
 # Traits: fill and grow the influence grids
