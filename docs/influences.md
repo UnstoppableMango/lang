@@ -32,7 +32,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 | [Pipeline operator](#pipeline-operator)             |                                 |                                        | [✅](#paradigm-and-syntax)   |                                        | ➖                         |                                        |                            |               |
 | [Name punning](#name-punning)                       |                                 |                                        | [✅](#paradigm-and-syntax)   |                                        |                            | ➖                                     | [✅](#paradigm-and-syntax) |               |
 | [Statement terminators](#statement-terminators)     |                                 |                                        | [✅](#paradigm-and-syntax)   |                                        |                            |                                        |                            | 😐            |
-| [Exhaustiveness checking](#exhaustiveness-checking) |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      | [✅](#pattern-matching)                |                            |                                        |                            |               |
+| [Exhaustiveness checking](#exhaustiveness-checking) |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      | [✅](#pattern-matching)                | [✅](#pattern-matching)    |                                        |                            |               |
 | [Nested patterns](#nested-patterns)                 | ➖                              | [✅](#pattern-matching)                | [✅](#pattern-matching)      |                                        |                            |                                        |                            |               |
 | [Pattern guards](#pattern-guards)                   |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      | [✅](#pattern-matching)                |                            |                                        |                            |               |
 | [Or-patterns](#or-patterns)                         |                                 | [✅](#pattern-matching)                | [✅](#pattern-matching)      |                                        | 😐                         | [✅](#pattern-matching)                |                            |               |
@@ -134,6 +134,7 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 - Like, Zig: a `switch` prong listing several values or ranges (`.red, .green => go()`).
 - Like, Haskell: guards after `|` in `case` arms and function equations, with pattern guards that bind (`| Just age <- lookup name db, age >= 18`).
 - Like, Haskell: GHC's `-Wincomplete-patterns`, which names the cases a match misses (an error under `-Werror`).
+- Like, TypeScript: exhaustiveness checking over a union, by assigning the unmatched value to `never` so a missed case fails to compile.
 
 ## Errors
 
