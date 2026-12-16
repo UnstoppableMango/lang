@@ -3,5 +3,50 @@
 The authority on what the language is (ADR-0002).
 A requirement lands here with the construct decision ADR that accepts it; the ADR keeps the why.
 
-Nothing is specified yet.
 The compiler builds `hack/hello.lang` ahead of this spec, which ADR-0002 allows until tier B.
+
+## Lexical structure
+
+ADR-0003.
+
+### Source text
+
+A source file is UTF-8 and holds ASCII outside comments.
+A byte order mark is an error.
+A line ends at LF or at CRLF.
+
+### Whitespace
+
+Spaces and tabs separate tokens and mean nothing else; indentation is never significant.
+
+### Comments
+
+A comment starts with `//` and runs to the end of the line.
+A first line starting with `#!` is a comment.
+There are no block comments.
+
+### Items and lines
+
+A program is a sequence of items, and a newline ends the item on its line, except where the item continues onto the next line:
+
+- the line ends unfinished: inside an open bracket, or after a binary operator or a comma;
+- the next line starts with an operator that cannot begin an expression.
+
+A line that starts with a token which can begin an expression, such as `-` or `(`, starts a new item.
+Two items on one line are an error; there is no separator token.
+Blank lines and lines holding only a comment end nothing and start nothing.
+
+### Identifiers
+
+An identifier starts with an ASCII letter or `_`, followed by any number of ASCII letters, digits, and `_`.
+Identifiers are case-sensitive, and case carries no meaning.
+
+### Keywords
+
+A reserved keyword is never an identifier.
+A contextual keyword is a keyword only where an identifier cannot appear, and an identifier everywhere else.
+A keyword is listed here by the construct decision that introduces it.
+
+Reserved: none yet.
+
+Contextual: none yet.
