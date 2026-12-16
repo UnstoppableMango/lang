@@ -5,12 +5,32 @@ This glossary fixes the words the design uses; it records no decision, and a ter
 
 ## Process
 
+**Language spec**:
+The prose in `docs/spec.md` that is the authority on what the language is; code for a language behavior sticks only once the spec requires it.
+_Avoid_: Bare "spec" for anything else, reference, definition
+
+**Compiler spec**:
+The prose in `docs/compiler.md` describing what `unmangc` does beyond the language; it lands with the code it describes and never contradicts the language spec.
+_Avoid_: Implementation notes, design doc
+
+**Experiment**:
+Code for a language behavior the language spec does not require yet, kept behind a feature flag that is off by default; it sticks only once it joins the spec.
+_Avoid_: Prototype, spike, draft
+
+**Champion**:
+Whoever, person or agent, argues an experiment into the language spec, through a construct decision ADR that I review.
+_Avoid_: Owner, sponsor
+
+**Slice**:
+A small, lightweight issue that guides one scoped implementation run toward the language spec, broken into tickets; what `/to-spec` writes.
+_Avoid_: Spec issue, milestone issue, PRD
+
 **Decision**:
 A foundational choice about the language, tracked as an issue until an ADR records its outcome.
 _Avoid_: Decision record, stage
 
 **Construct decision**:
-A choice about how one construct is spelled or behaves, made when a milestone needs it and recorded in an ADR that a later one may supersede; it settles no decision.
+A choice about how one construct is spelled or behaves, made when a milestone needs it and recorded in an ADR that a later one may supersede, which lands with its edit to the language spec; it settles no decision.
 _Avoid_: Syntax decision, minor decision
 
 **Provisional stand**:
