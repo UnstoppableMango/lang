@@ -127,6 +127,12 @@ _Avoid_: Thread, goroutine, coroutine, fiber
 The region a task cannot outlive; when it ends, every task spawned in it has finished.
 _Avoid_: Nursery, task group
 
+## Names
+
+**Binding**:
+A name given a value, by `:=` in a body or as a parameter.
+_Avoid_: Variable, assignment
+
 ## Types and matching
 
 **Closed sum type**:
