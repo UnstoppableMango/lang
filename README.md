@@ -10,6 +10,12 @@ The compiler, `unmangc`, is written in Rust and compiles `hack/hello.lang` end t
 Every design choice is held to these.
 My [influences](docs/influences.md) inform these choices too, but only the principles bind.
 
+### Something new
+
+The language should do something different and meaningful for general-purpose languages, not repackage one that exists.
+I learn from what exists, borrow what I need, and build something brand new from it.
+Weird combinations of existing features are worth exploring, and an accepted language norm is not a reason on its own to follow it.
+
 ### Few ways to do one thing
 
 Favor convention over configurable primitives, so the obvious way to write something is the only way.
