@@ -52,6 +52,9 @@ Exit codes wait for errors as values (tier D), and the functions decision names 
 Capability passing falls out of juicy main with no extra machinery: there is no global standard output, so a function that never receives `Io` cannot print.
 It draws on the Likes for purity tracked in the type (Haskell, Koka, Unison) only as far as the signature shows an `Io` parameter; whether the type system tracks it further is left open.
 
+One direction I want to explore later, not now: whether a function that accepts `Io` must also return one, threading it through as Clean's uniqueness types and Haskell's world-passing do.
+Until then, `print` returns nothing and `Io` is not threaded.
+
 ## The rest
 
 - `CONTEXT.md` gains nothing; the spec defines `main` and `Io`.
