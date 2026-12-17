@@ -11,7 +11,7 @@ ADR-0003.
 
 ### Source text
 
-A source file is UTF-8 and holds ASCII outside comments.
+A source file is UTF-8 and holds ASCII outside comments and string literals.
 A byte order mark is an error.
 A line ends at LF or at CRLF.
 
@@ -50,6 +50,24 @@ A keyword is listed here by the construct decision that introduces it.
 Reserved: `fn`.
 
 Contextual: none yet.
+
+### String literals
+
+ADR-0005.
+
+A string literal is written between double quotes, `"Hello, World!"`, and must close on the line it opens.
+It holds any UTF-8 text except the control characters U+0000 to U+001F and U+007F, and escape sequences.
+
+| Escape | Means        |
+| ------ | ------------ |
+| `\n`   | line feed    |
+| `\t`   | tab          |
+| `\\`   | backslash    |
+| `\"`   | double quote |
+
+Any other escape is an error.
+
+A string literal has type `String`, a name in scope in every program and not a keyword.
 
 ## Programs
 
