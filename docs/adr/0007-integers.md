@@ -30,7 +30,7 @@ The README says a real bug is a compile error, and documenting a footgun does no
 Go and OCaml wrap silently, and Rust and Zig check only in builds that ask for it.
 Swift checks in every build, and so does this: there are no build modes that turn the checks off.
 Where the compiler can see an overflow it is a compile error; anywhere else the program crashes.
-Division by zero, and the minimum value divided by -1, follow the same rule, and LLVM leaves both undefined, so the compiler emits a check before every division whose divisor is not a constant.
+Division by zero, and the minimum value divided by -1, follow the same rule, and LLVM leaves both undefined, so the compiler emits a check before every division unless the divisor is a constant other than 0 and -1, since a runtime dividend divided by a constant -1 can still be the minimum value.
 Wrapping or saturating arithmetic can join later as an opt-in function or operator, when a program needs one.
 
 The Checked integer overflow feature has no like or dislike yet, so no influence covers this; the principle above guides it.
@@ -58,5 +58,5 @@ The language spec fixes only that much, and the compiler spec gives the message 
 
 ## The compiler follows in milestone 2
 
-Today's compiler evaluates every operand at compile time and has no `%`; the Slice for milestone 2 adds runtime checks, Euclidean division, and literal separators.
+Today's compiler evaluates every operand at compile time, has no `%`, and lets a constant `+`, `-`, or `*` wrap silently; the Slice for milestone 2 adds compile errors for overflow in constant expressions, runtime checks, Euclidean division, and literal separators.
 `CONTEXT.md` gains **Crash**.
