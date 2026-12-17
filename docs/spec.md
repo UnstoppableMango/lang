@@ -47,6 +47,27 @@ A reserved keyword is never an identifier.
 A contextual keyword is a keyword only where an identifier cannot appear, and an identifier everywhere else.
 A keyword is listed here by the construct decision that introduces it.
 
-Reserved: none yet.
+Reserved: `fn`.
 
 Contextual: none yet.
+
+## Programs
+
+ADR-0004.
+
+### Entry point
+
+A program is a sequence of declarations.
+Running a program calls its function named `main`; a program with no `main`, or with more than one, is a compile error.
+
+`main` is declared as `fn main(io: Io) { ... }`: the keyword `fn`, the name, one parameter written `name: Type` whose type is `Io`, and a body in braces.
+`main` declares no return type, and a program whose `main` returns exits with status 0.
+
+> **Provisional stand** on purity: a function can perform I/O only through an `Io` value it is handed, and `main` receives the only one.
+> Effects are not part of a function's type.
+
+### Printing
+
+`print(io, s)` writes the string `s` followed by a newline to standard output, and returns no meaningful value.
+
+`Io` and `print` are names in scope in every program; neither is a keyword.
