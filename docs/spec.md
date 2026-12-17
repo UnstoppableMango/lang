@@ -89,3 +89,22 @@ Running a program calls its function named `main`; a program with no `main`, or 
 `print(io, s)` writes the string `s` followed by a newline to standard output, and returns no meaningful value.
 
 `Io` and `print` are names in scope in every program; neither is a keyword.
+
+## Bindings
+
+ADR-0006.
+
+A binding gives a name a value inside a function body, and is written `name := expr`.
+With a type annotation it is written `name: Type = expr`, and the value must have that type; without one, the name has the value's type.
+`:=` is one token.
+
+A binding is an item and yields no value.
+Its left side is one identifier.
+A binding may appear only in a function body.
+
+A binding is in scope from the item after it to the end of the enclosing block.
+Using a name before it is bound is a compile error.
+
+A binding is immutable: `name = expr` is a compile error.
+
+A binding may reuse a name already bound, in the same block or an enclosing one; from the item after it, the name refers to the new binding.
