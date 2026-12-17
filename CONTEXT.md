@@ -96,6 +96,10 @@ _Avoid_: VM
 A binary or environment that must be installed on a host apart from the compiled program; "no runtime" in the author's answers means no separate runtime.
 _Avoid_: Bare "runtime" for this meaning
 
+**Crash**:
+A compiled program stopping at once on an error it cannot recover from, such as an integer overflow, with a message on standard error and a non-zero exit status.
+_Avoid_: Panic, trap, abort
+
 **Comptime**:
 Code the compiler executes while building, whose results are fixed into the compiled program.
 _Avoid_: Const eval, macros
