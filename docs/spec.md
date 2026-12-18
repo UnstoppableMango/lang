@@ -105,7 +105,7 @@ A binding may appear only in a function body.
 A binding is in scope from the item after it to the end of the enclosing block.
 Using a name before it is bound is a compile error.
 
-A binding is immutable: `name = expr` is a compile error.
+A binding is immutable, and nothing assigns to a name; `name = expr` written as an item is an equality whose value is discarded, a compile error (see Operators).
 
 A binding may reuse a name already bound, in the same block or an enclosing one; from the item after it, the name refers to the new binding.
 
@@ -135,8 +135,8 @@ Neither is ever silent: each is a compile error in a constant expression and a c
 
 ### Division and remainder
 
-`/` and `%` are Euclidean: `a % b` is never negative, and `a == b * (a / b) + a % b`.
-So `7 / 2 == 3`, `7 % 2 == 1`, `-7 / 2 == -4`, `-7 % 2 == 1`, `7 / -2 == -3`, and `7 % -2 == 1`.
+`/` and `%` are Euclidean: `a % b` is never negative, and `a = b * (a / b) + a % b`.
+So `7 / 2 = 3`, `7 % 2 = 1`, `-7 / 2 = -4`, `-7 % 2 = 1`, `7 / -2 = -3`, and `7 % -2 = 1`.
 
 ### Constant expressions
 
@@ -149,3 +149,67 @@ Nothing else is required to be caught at compile time.
 A crash stops the program at once, with no unwinding and no way to recover.
 It writes a message naming the error and its source line to standard error, and the program exits with a non-zero status.
 The compiler spec gives the message and the status.
+
+## Operators
+
+ADR-0008.
+
+### Arithmetic
+
+| Operator | Means                    |
+| -------- | ------------------------ |
+| `-a`     | negation                 |
+| `a * b`  | multiplication           |
+| `a / b`  | division (see Integers)  |
+| `a % b`  | remainder (see Integers) |
+| `a + b`  | addition                 |
+| `a - b`  | subtraction              |
+
+Each operand is an `Int`, and so is the result.
+
+### Comparison
+
+| Operator | Means                 |
+| -------- | --------------------- |
+| `a = b`  | equal                 |
+| `a != b` | not equal             |
+| `a < b`  | less than             |
+| `a <= b` | less than or equal    |
+| `a > b`  | greater than          |
+| `a >= b` | greater than or equal |
+
+A comparison's result is a `Bool`.
+`<`, `<=`, `>`, and `>=` take two `Int`s.
+`=` and `!=` take two `Int`s or two `Bool`s.
+The two operands of every comparison have the same type.
+
+### Precedence and associativity
+
+From tightest to loosest:
+
+1. prefix operators: `-` and logical negation;
+1. `*`, `/`, `%`;
+1. `+`, `-`;
+1. comparisons;
+1. logical conjunction;
+1. logical disjunction.
+
+A call binds tighter than any operator, and parentheses group as written.
+Arithmetic operators of one level group from the left, so `a - b - c` is `(a - b) - c`.
+Comparisons do not chain: a comparison whose operand is an unparenthesised comparison, such as `a < b < c` or `a = b = c`, is a compile error.
+Conjunction and disjunction do not mix: one whose operand is an unparenthesised use of the other is a compile error, so `a or b and c` must be written `a or (b and c)`.
+The booleans decision spells the logical operators and says whether they short-circuit.
+
+### Equality as an item
+
+An equality written as an item, `name = expr`, is a compile error, since its value is discarded; a binding is written `name := expr`.
+Inside a binding, `name: Type = a = b` binds `name` to the equality `a = b`.
+
+### No implicit conversions
+
+No value is ever converted to another type implicitly.
+An operand of the wrong type is a compile error: a `Bool` is not a number, and an `Int` is not a condition.
+
+### A fixed set
+
+The operators are those listed here; a program cannot define an operator or give one a meaning for another type.
