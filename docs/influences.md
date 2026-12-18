@@ -300,6 +300,8 @@ A cell is ✅ (Like), ❌ (Dislike), 😐 (Neutral), ➖ (it lacks the feature),
 - Like, Haskell: inference of a whole function's signature, typeclass constraints included (`total xs = sum (map price xs)`).
 - Like, OCaml: Hindley-Milner inference of a whole function's signature, with types stated once in the `.mli` instead of on each function.
 - Like, Rust: traits, giving behaviour to a type apart from its declaration (`impl Display for Point`), used as bounds (`T: Display`).
+- Like, Go: the `comparable` constraint, so `==` works on any type parameter whose type supports it, rather than on a fixed list of types.
+- Like, C#: static abstract interface members, so generic arithmetic is written once against `INumber<T>` and operators work on any type implementing it.
 - Dislike, Ruby: class inheritance (`class Dog < Animal`), where a class takes on another's methods and `super` calls up a chain that mixins also join.
 - Dislike, Scala: class inheritance with traits stacked in (`class Dog extends Animal with Pet`), where `super` resolves through trait linearization.
 
