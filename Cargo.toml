@@ -6,6 +6,6 @@ publish = false
 
 [dependencies]
 nom = "8"
-inkwell = { git = "https://github.com/TheDan64/inkwell", rev = "52c6aea637fcd912864929e1c5d80094bf45b065", features = [
+inkwell = { git = "https://github.com/TheDan64/inkwell", rev = "7ffe77424dfa218a80798effd482105153a26eb9", features = [
   "llvm21-1-force-dynamic",
 ] }

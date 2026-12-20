@@ -33,7 +33,7 @@ checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 [[package]]
 name = "inkwell"
 version = "0.11.0"
-source = "git+https://github.com/TheDan64/inkwell?rev=52c6aea637fcd912864929e1c5d80094bf45b065#52c6aea637fcd912864929e1c5d80094bf45b065"
+source = "git+https://github.com/TheDan64/inkwell?rev=7ffe77424dfa218a80798effd482105153a26eb9#7ffe77424dfa218a80798effd482105153a26eb9"
 dependencies = [
  "bitflags",
  "inkwell_internals",
@@ -45,7 +45,7 @@ dependencies = [
 [[package]]
 name = "inkwell_internals"
 version = "0.16.0"
-source = "git+https://github.com/TheDan64/inkwell?rev=52c6aea637fcd912864929e1c5d80094bf45b065#52c6aea637fcd912864929e1c5d80094bf45b065"
+source = "git+https://github.com/TheDan64/inkwell?rev=7ffe77424dfa218a80798effd482105153a26eb9#7ffe77424dfa218a80798effd482105153a26eb9"
 dependencies = [
  "proc-macro2",
  "quote",
