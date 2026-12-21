@@ -427,11 +427,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797655350,
-        "narHash": "sha256-CgcWitOH6BH136NpCjme+XwG0FCFvM/Jz6u75E/qghQ=",
+        "lastModified": 1797813283,
+        "narHash": "sha256-QZNJeaadwBkR0ceFsFOhRgbrtqqRnt3N/YZJI18Atqc=",
         "owner": "UnstoppableMango",
         "repo": "tdl",
-        "rev": "8ced2c617ef0c8216ec0e48ac8f0bb9bdeeaa64e",
+        "rev": "39c5e909c1b57fc55f26eaffba8a5e6e756b0b8e",
         "type": "github"
       },
       "original": {
