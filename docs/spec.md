@@ -47,7 +47,7 @@ A reserved keyword is never an identifier.
 A contextual keyword is a keyword only where an identifier cannot appear, and an identifier everywhere else.
 A keyword is listed here by the construct decision that introduces it.
 
-Reserved: `fn`.
+Reserved: `fn`, `true`, `false`.
 
 Contextual: none yet.
 
@@ -150,6 +150,29 @@ A crash stops the program at once, with no unwinding and no way to recover.
 It writes a message naming the error and its source line to standard error, and the program exits with a non-zero status.
 The compiler spec gives the message and the status.
 
+## Booleans
+
+ADR-0009.
+
+### The type `Bool`
+
+`Bool` has two values, written `true` and `false`.
+`Bool` is a name in scope in every program and not a keyword; `true` and `false` are reserved keywords.
+
+### Logical operators
+
+| Operator   | Means                                      |
+| ---------- | ------------------------------------------ |
+| `!a`       | not `a`                                    |
+| `a && b`   | `a` and `b`, evaluating `b` only if `a`    |
+| `a \|\| b` | `a` or `b`, evaluating `b` only if not `a` |
+
+Each operand is a `Bool`, and so is the result.
+`&&` and `||` evaluate their left operand first, and evaluate the right one only when the left does not settle the result, so `d != 0 && n / d > 1` never divides by zero.
+Their precedence is in Operators.
+
+`Bool` has `=` and `!=` (see Operators) and no ordering, so `false < true` is a compile error.
+
 ## Operators
 
 ADR-0008.
@@ -187,18 +210,17 @@ The two operands of every comparison have the same type.
 
 From tightest to loosest:
 
-1. prefix operators: `-` and logical negation;
+1. prefix operators: `-` and `!`;
 1. `*`, `/`, `%`;
 1. `+`, `-`;
 1. comparisons;
-1. logical conjunction;
-1. logical disjunction.
+1. `&&`;
+1. `||`.
 
 A call binds tighter than any operator, and parentheses group as written.
 Arithmetic operators of one level group from the left, so `a - b - c` is `(a - b) - c`.
 Comparisons do not chain: a comparison whose operand is an unparenthesised comparison, such as `a < b < c` or `a = b = c`, is a compile error.
-Conjunction and disjunction do not mix: one whose operand is an unparenthesised use of the other is a compile error, so `a or b and c` must be written `a or (b and c)`.
-The booleans decision spells the logical operators and says whether they short-circuit.
+`&&` and `||` do not mix: one whose operand is an unparenthesised use of the other is a compile error, so `a || b && c` must be written `a || (b && c)`.
 
 ### Equality as an item
 
