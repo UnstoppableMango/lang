@@ -5,6 +5,21 @@ A requirement lands here with the construct decision ADR that accepts it; the AD
 
 The compiler builds `hack/hello.lang` ahead of this spec, which ADR-0002 allows until tier B.
 
+Every sentence here is a requirement, except in a note marked **Gap** or **Conflict**.
+A Gap names a question the accepted decisions leave open, and a Conflict names two rules that disagree; each names the decision or issue that settles it.
+A note marked **Provisional stand** is a requirement for now, which a foundational decision confirms or replaces.
+
+## Not yet specified
+
+These parts of tiers A and B wait on open construct decisions, and the spec says nothing about them yet:
+
+- functions other than `main`, calls, return values, and whether a discarded value is an error: [#144](https://github.com/UnstoppableMango/lang/issues/144);
+- `if` and `else`: [#143](https://github.com/UnstoppableMango/lang/issues/143);
+- printing an `Int` or a `Bool`: [#145](https://github.com/UnstoppableMango/lang/issues/145);
+- repetition, by a loop or by recursion: [#146](https://github.com/UnstoppableMango/lang/issues/146).
+
+The foundational decisions, paradigm (#99), compilation model (#98), memory strategy (#97), concurrency (#100), and pattern matching (#101), are open, and none is presumed here beyond the one provisional stand under Programs.
+
 ## Lexical structure
 
 ADR-0003.
@@ -36,10 +51,24 @@ A line that starts with a token which can begin an expression, such as `-` or `(
 Two items on one line are an error; there is no separator token.
 Blank lines and lines holding only a comment end nothing and start nothing.
 
+> **Conflict:** a function body is written in braces, and a newline inside an open bracket never ends an item, so every item in a multi-line body would run into the next.
+> The rules also disagree on a line inside parentheses that starts with `-`: open-bracket says it continues, starts-an-expression says it starts a new item.
+> ADR-0003 likely means `(` and `[` by brackets, with a brace block restarting the newline rule, but no decision says which brackets count.
+> Settles with: an amendment to ADR-0003, or #144.
+
+> **Gap:** "item" is not defined.
+> Programs calls a program a sequence of declarations, and Bindings calls a binding an item, so an item seems to be a declaration at the top level and a binding or an expression in a body, and a `fn` item holds the items of its body.
+> Whether a body may sit on the `fn` line, `fn main(io: Io) { print(io, "x") }`, or is two items on one line, is open.
+> Nor do the rules say whether a line ending in `:=`, or in a binding's `=`, is unfinished, since neither is a binary operator.
+> Settles with: #144, or an amendment to ADR-0003.
+
 ### Identifiers
 
 An identifier starts with an ASCII letter or `_`, followed by any number of ASCII letters, digits, and `_`.
 Identifiers are case-sensitive, and case carries no meaning.
+
+> **Gap:** by this rule `_` alone is an identifier, so `_ := 1` binds it, while ADR-0006 says `_` waits for pattern matching (#101).
+> Settles with: #101, or an amendment to ADR-0003 reserving `_`.
 
 ### Keywords
 
@@ -56,7 +85,7 @@ Contextual: none yet.
 ADR-0005.
 
 A string literal is written between double quotes, `"Hello, World!"`, and must close on the line it opens.
-It holds any UTF-8 text except the control characters U+0000 to U+001F and U+007F, and escape sequences.
+Between its quotes it holds escape sequences and any other UTF-8 text except `"`, `\`, and the control characters U+0000 to U+001F and U+007F.
 
 | Escape | Means        |
 | ------ | ------------ |
@@ -88,7 +117,15 @@ Running a program calls its function named `main`; a program with no `main`, or 
 
 `print(io, s)` writes the string `s` followed by a newline to standard output, and returns no meaningful value.
 
-`Io` and `print` are names in scope in every program; neither is a keyword.
+> **Gap:** `print` returns "no meaningful value", but that value has no type or name, so `x := print(io, s)` is neither allowed nor forbidden.
+> ADR-0004 leaves naming the empty value to #144.
+
+### Names in every program
+
+`Io`, `print`, `String` (String literals), `Int` (Integers), and `Bool` (Booleans) are in scope in every program, and none is a keyword.
+
+> **Gap:** whether a binding may reuse one of these names, as in `print := 1` or `Int := 3`, is open: Bindings lets a binding reuse a name already bound, and these names are in scope without being bound.
+> Settles with: a modules decision (#106), which ADR-0004 says decides where they live.
 
 ## Bindings
 
@@ -144,11 +181,19 @@ A constant expression is built only from integer literals, operators, and bindin
 The compiler evaluates every constant expression, including those in code that never runs, and an overflow or a division by zero in one is a compile error.
 Nothing else is required to be caught at compile time.
 
+> **Gap:** `true`, `false`, and a `Bool` binding are not in the list, so `false && x` is not a constant expression even when `x` is.
+> And since a constant expression is evaluated even where it never runs, `false && 1 / 0 = 0` is a compile error, though Booleans says the right side of `&&` is never evaluated there; no decision says whether that is intended.
+> Settles with: an amendment to ADR-0007 or ADR-0009.
+
 ### Crashes
 
 A crash stops the program at once, with no unwinding and no way to recover.
 It writes a message naming the error and its source line to standard error, and the program exits with a non-zero status.
 The compiler spec gives the message and the status.
+
+> **Gap:** a crash writes to standard error with no `Io` value, while the provisional stand on purity says I/O happens only through one.
+> The spec reads best taking a crash's message as the runtime's, not I/O the program performs, but no decision says so.
+> Settles with: the purity decision (#103), or an amendment to ADR-0007.
 
 ## Booleans
 
@@ -221,6 +266,8 @@ A call binds tighter than any operator, and parentheses group as written.
 Arithmetic operators of one level group from the left, so `a - b - c` is `(a - b) - c`.
 Comparisons do not chain: a comparison whose operand is an unparenthesised comparison, such as `a < b < c` or `a = b = c`, is a compile error.
 `&&` and `||` do not mix: one whose operand is an unparenthesised use of the other is a compile error, so `a || b && c` must be written `a || (b && c)`.
+
+> **Gap:** the only call so far is `print(io, s)`; how any other call is written waits for #144.
 
 ### Equality as an item
 
