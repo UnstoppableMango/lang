@@ -2,7 +2,7 @@
 
 A general-purpose programming language, designed from scratch and deliberately slowly.
 
-The [language spec](docs/spec.md) is the authority on what the language is, and it is empty so far (ADR-0002).
+The [language spec](docs/spec.md) is the authority on what the language is, and it grows one construct decision at a time (ADR-0002).
 The compiler, `unmangc`, is written in Rust and compiles `hack/hello.lang` end to end, ahead of the spec; everything past that is still being designed.
 
 ## Principles
